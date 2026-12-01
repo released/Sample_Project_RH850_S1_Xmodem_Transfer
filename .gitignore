@@ -1,0 +1,13 @@
+/DefaultBuild/*
+!/DefaultBuild/Sample_Project_RH850_S1_Xmodem_Transfer.hex
+/tmp/
+*.mtud
+*.log
+/QualityReport*
+
+/docs/internal/
+/github_push.bat
+*.rcpe
+
+/AGENTS.md
+/SELF_CHECK.md
