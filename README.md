@@ -134,3 +134,10 @@ Format examples and the mode table are described in the
 - Valid framed ISP requests/replies print sequence, command, length and payload, eight hexadecimal bytes per CRLF row. CRC128 data blocks belong to the independent stream receiver rather than the framed trace.
 - UART0 z/Z requests a normal MCU reset when the binary bus is idle and no stream/update/partial frame remains. The key is deferred during streaming; it does not request the Tool ENTER operation.
 - Diagnostic output is bounded; text loss is reported without changing binary wire bytes or CRC acceptance.
+
+## Role and startup flow
+
+- Role: Transfer.
+- [RH850 / Xmodem Boot/App flow and platform differences](https://released.github.io/slide_boot_loader_for_RH850/architecture.html#boot-flow-rh850-xmodem).
+- Transfer uses its own programmer HEX and has no Flash-update path.
+- Boot and App must retain matching image and IRQ contracts.

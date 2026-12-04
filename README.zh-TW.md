@@ -120,3 +120,10 @@ Format 範例與 mode table 見 [RH850 Log 指南](https://released.github.io/sl
 - 有效的 framed ISP request／reply 會列印 sequence、command、length 與 payload，十六進位資料每行八個 bytes，以 CRLF 分隔。CRC128 data block 由獨立 stream receiver 管理，不當作 framed trace。
 - UART0 z／Z 在二進位 bus 閒置，且沒有 stream、update 或 partial frame 時要求一般 MCU reset。串流期間延後按鍵動作，不要求 Tool ENTER。
 - 診斷輸出有界。文字遺失會明確回報，不改變二進位 wire bytes 或 CRC 接受條件。
+
+## 角色與啟動流程
+
+- 角色：Transfer。
+- [RH850／Xmodem Boot／App 流程與平台差異](https://released.github.io/slide_boot_loader_for_RH850/architecture.html#boot-flow-rh850-xmodem)。
+- Transfer 使用自己的 programmer HEX，不進入 Flash 更新路徑。
+- Boot 與 App 維持配對的映像及 IRQ 契約。
